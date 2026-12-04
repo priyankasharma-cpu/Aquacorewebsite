@@ -1,0 +1,86 @@
+.incoming-call-icon {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--phone-icon-size);
+  height: var(--phone-icon-size);
+  border-radius: 50%;
+}
+
+.incoming-call-icon--orange,
+.incoming-call-icon--cyan,
+.incoming-call-icon--light {
+  width: calc(var(--phone-icon-size) + 12px);
+  height: calc(var(--phone-icon-size) + 12px);
+}
+
+.incoming-call-icon--orange {
+  color: #652500;
+  background: #fff4d98c;
+}
+.incoming-call-icon--cyan {
+  color: #74edff;
+  background: #4cdbfc24;
+}
+.incoming-call-icon--light {
+  color: #fff;
+  background: #ffffff26;
+}
+
+.incoming-call-icon--pulse::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid currentColor;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  content: "";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .incoming-call-icon--pulse svg {
+    animation: incoming-call-ring 5s 0.5s infinite;
+  }
+  .incoming-call-icon--pulse::after {
+    animation: incoming-call-wave 5s 0.5s infinite;
+  }
+  .call-now:hover .incoming-call-icon:not(.incoming-call-icon--pulse) svg,
+  .call-now:focus-visible
+    .incoming-call-icon:not(.incoming-call-icon--pulse)
+    svg,
+  .service-card:hover .incoming-call-icon:not(.incoming-call-icon--pulse) svg {
+    animation: incoming-call-ring 0.85s ease-out;
+  }
+}
+
+@keyframes incoming-call-ring {
+  0%,
+  18%,
+  100% {
+    transform: rotate(0);
+  }
+  4%,
+  11% {
+    transform: rotate(-11deg);
+  }
+  8%,
+  15% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes incoming-call-wave {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  7% {
+    opacity: 0.36;
+  }
+  22%,
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}

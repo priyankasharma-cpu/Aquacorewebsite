@@ -1,0 +1,25 @@
+.topline {
+  background: var(--navy);
+  color: #d8eafa;
+  font-size: 12px;
+  padding: 8px 0;
+}
+.topline .site-container {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.topline span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+@media (max-width: 600px) {
+  .topline {
+    font-size: 10px;
+  }
+  .topline .site-container {
+    gap: 8px 15px;
+  }
+}

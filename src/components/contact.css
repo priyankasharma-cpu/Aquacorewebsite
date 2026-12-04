@@ -1,0 +1,9 @@
+.contact-info {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 24px;
+  padding: 34px;
+}
+.contact-info p {
+  color: #c8dbea;
+}

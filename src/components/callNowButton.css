@@ -1,0 +1,103 @@
+.call-now {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 19px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    transform 0.24s ease,
+    box-shadow 0.24s ease,
+    border-color 0.24s ease,
+    background-color 0.24s ease;
+}
+
+.call-now--primary {
+  background: linear-gradient(120deg, #ffb15e, #ff842c);
+  color: #2d1708;
+  border-color: #ffc185;
+  box-shadow: 0 8px 19px #ff842c36;
+}
+
+.call-now--primary:hover {
+  box-shadow: 0 10px 25px #ff842c60;
+}
+.call-now--outline {
+  background: #f4fbff;
+  color: #075374;
+  border-color: #c6e7f2;
+}
+.call-now--outline:hover {
+  background-color: #e5f8ff;
+  border-color: #08a9d6;
+}
+.call-now--small {
+  gap: 7px;
+  min-height: 44px;
+  padding-inline: 11px;
+  font-size: 12px;
+}
+.call-now--large {
+  min-height: 56px;
+  padding-inline: 22px;
+  font-size: 15px;
+}
+.call-now:hover {
+  transform: translateY(-2px);
+}
+.call-now:focus-visible {
+  outline: 2px solid #08a9d6;
+  outline-offset: 3px;
+}
+.call-now-label > span {
+  white-space: nowrap;
+}
+.call-now-label--stacked {
+  text-align: left;
+}
+.call-now-label--stacked > span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8em;
+}
+.call-now-arrow {
+  flex: none;
+  transition: transform 0.24s ease;
+}
+.call-now:hover .call-now-arrow,
+.call-now:focus-visible .call-now-arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .call-now:hover,
+  .call-now:hover .call-now-arrow,
+  .call-now:focus-visible .call-now-arrow {
+    transform: none;
+  }
+}
+
+.call-now--navy {
+  background: linear-gradient(125deg, #082744, #10547b);
+  border-color: #3083a6;
+  color: #f4fbff;
+  box-shadow: 0 6px 17px #06264235;
+}
+
+.call-now--navy:hover {
+  box-shadow: 0 8px 21px #06264252;
+}
+
+.call-now-number {
+  font-variant-numeric: tabular-nums;
+}
+.call-now--small .call-now-arrow {
+  width: 14px;
+  height: 14px;
+}

@@ -1,0 +1,33 @@
+.quote-panel {
+  display: grid;
+  justify-items: start;
+  align-items: center;
+  gap: 19px;
+  margin-top: clamp(28px, 5vw, 55px);
+  padding: clamp(20px, 4vw, 42px);
+  border-radius: 24px;
+  color: white;
+  background:
+    radial-gradient(ellipse at 95% 100%, #04b2da40, transparent 57%),
+    linear-gradient(116deg, #082b4c 25%, #0a6295);
+  box-shadow: 0 16px 33px #0a3c641e;
+}
+
+.quote-panel h3 {
+  margin: 0;
+  font-size: clamp(25px, 3.5vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.quote-panel p {
+  margin: 9px 0 0;
+  color: #d8efff;
+}
+
+@media (min-width: 761px) {
+  .quote-panel {
+    grid-template-columns: 1fr auto;
+    gap: 25px;
+  }
+}

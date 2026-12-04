@@ -1,0 +1,175 @@
+.hero-water {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-water-orb {
+  position: absolute;
+  width: 80%;
+  height: 120%;
+  right: -15%;
+  top: -20%;
+  background: radial-gradient(ellipse, #26d9f443, transparent 62%);
+  animation: hero-current 13s ease-in-out infinite alternate;
+}
+.hero-water-beams {
+  position: absolute;
+  inset: -22% -19%;
+  background: linear-gradient(
+    126deg,
+    transparent 46%,
+    #8aeaff19 49%,
+    transparent 52%,
+    #7fdef013 59%,
+    transparent 64%
+  );
+  animation: hero-current 17s ease-in-out infinite alternate-reverse;
+}
+.hero-water-bubble {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #94efff6e;
+  background: radial-gradient(circle at 34% 31%, #82e9ff65, transparent 70%);
+  animation: hero-bubble-rise 10s linear infinite;
+}
+.hero-water-ring {
+  position: absolute;
+  z-index: -1;
+  width: 108%;
+  left: -4%;
+  top: 50%;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: #65eaff;
+  stroke-width: 1.4;
+  pointer-events: none;
+}
+.hero-water-orbit {
+  transform-origin: center;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  animation: hero-orbit 18s linear infinite;
+}
+.hero-water-orbit--reverse {
+  animation-direction: reverse;
+  animation-duration: 26s;
+  opacity: 0.64;
+}
+.hero-water-ripple {
+  transform-origin: center;
+  animation: hero-ripple 6s ease-out infinite;
+}
+
+@keyframes hero-current {
+  from {
+    transform: translate3d(-5%, 4%, 0);
+    opacity: 0.45;
+  }
+  to {
+    transform: translate3d(5%, -6%, 0);
+    opacity: 0.87;
+  }
+}
+@keyframes hero-bubble-rise {
+  0% {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  24%,
+  70% {
+    opacity: 0.68;
+  }
+  100% {
+    transform: translateY(-80px);
+    opacity: 0;
+  }
+}
+@keyframes hero-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes hero-ripple {
+  from {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  to {
+    transform: scale(1.05);
+    opacity: 0;
+  }
+}
+@media (max-width: 600px) {
+  .hero-water-bubble:nth-of-type(even),
+  .hero-water-beams {
+    display: none;
+  }
+  .hero-water-ring {
+    top: 35%;
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-water *,
+  .hero-water-ring * {
+    animation: none;
+  }
+  .hero-water-ripple {
+    opacity: 0.25;
+  }
+}
+
+.hero-water-ring {
+  left: -1%;
+  width: 106%;
+  stroke: #acefff;
+}
+.hero-water-orbit {
+  stroke: #88faff;
+  filter: drop-shadow(0 0 5px #26d9f4) drop-shadow(0 0 8px #26d9f4);
+}
+.hero-water-ripple {
+  stroke: #51ebff;
+}
+@media (max-width: 600px) {
+  .hero-water-ring {
+    width: 100%;
+    left: 0;
+  }
+}
+
+.hero-water-splash {
+  position: absolute;
+  z-index: 1;
+  inset: auto -2% 5% 1%;
+  width: 101%;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px #26d9f4);
+  pointer-events: none;
+  animation: hero-splash-sway 7s ease-in-out infinite alternate;
+}
+
+@keyframes hero-splash-sway {
+  from {
+    transform: translateY(1%);
+    opacity: 0.76;
+  }
+  to {
+    transform: translateY(-2%);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-water-splash {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-water-splash {
+    animation: none;
+  }
+}

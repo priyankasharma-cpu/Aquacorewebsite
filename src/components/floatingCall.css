@@ -1,0 +1,40 @@
+.call-now.mobile-call {
+  display: none;
+}
+
+.call-now.floating-call {
+  position: fixed;
+  z-index: 80;
+  top: 43%;
+  right: 0;
+  gap: 8px;
+  min-height: 48px;
+  padding: 7px 11px 7px 8px;
+  border-radius: 13px 0 0 13px;
+  border-right: 0;
+}
+
+.call-now.floating-call .call-now-number {
+  font-size: 10px;
+}
+
+@media (max-width: 760px) {
+  .call-now.floating-call {
+    display: none;
+  }
+
+  .call-now.mobile-call {
+    position: fixed;
+    z-index: 90;
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    left: max(12px, env(safe-area-inset-left, 0px));
+    display: flex;
+    max-width: 370px;
+    min-height: 50px;
+    margin-inline: auto;
+    padding: 7px 12px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px #001c3d60;
+  }
+}

@@ -1,0 +1,116 @@
+.trust-strip {
+  position: relative;
+  z-index: 3;
+  margin-top: -32px;
+}
+.trust-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  padding: 18px 12px;
+  margin-block: 0;
+  background: linear-gradient(135deg, #fff, #f0f9ff);
+  border: 1px solid #dcebf6;
+  border-radius: 19px;
+  box-shadow: 0 14px 36px #052d501b;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-right: 1px solid #d9e8f3;
+}
+.trust-item:last-child {
+  border: 0;
+}
+.trust-item strong,
+.trust-item small {
+  display: block;
+}
+.trust-item strong {
+  color: var(--navy);
+  font-size: 14px;
+  line-height: 1.25;
+}
+.trust-item small {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.trust-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 43px;
+  height: 43px;
+  border-radius: 11px;
+  background: #e2f4ff;
+  color: #09658e;
+  transition:
+    background-color 0.25s,
+    transform 0.25s;
+}
+.trust-item:hover .trust-icon {
+  background: #cdf0fc;
+  transform: translateY(-2px);
+}
+@media (max-width: 760px) {
+  .trust-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 9px;
+    row-gap: 6px;
+  }
+  .trust-item:nth-child(2) {
+    border: 0;
+  }
+}
+@media (max-width: 420px) {
+  .trust-item {
+    padding-inline: 6px;
+    gap: 7px;
+  }
+  .trust-icon {
+    height: 32px;
+    flex-basis: 32px;
+  }
+  .trust-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+  .trust-item strong {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trust-item:hover .trust-icon {
+    transform: none;
+  }
+}
+
+.trust-strip {
+  margin-top: -13px;
+  background: linear-gradient(#eefaff, #fafcfe);
+}
+.trust-row {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding-block: 15px 21px;
+}
+.trust-item {
+  justify-content: center;
+  border-color: #a9cce5;
+}
+.trust-icon {
+  color: #07437d;
+  background: transparent;
+}
+.trust-item strong {
+  font-size: clamp(13px, 1.25vw, 17px);
+}
+@media (max-width: 760px) {
+  .trust-item {
+    justify-content: flex-start;
+  }
+}
